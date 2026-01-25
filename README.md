@@ -1,6 +1,6 @@
 # High-End Portfolio Design
 
-This is a code bundle for High-End Portfolio Design. The original project is available at https://www.figma.com/design/Fxxyb7dawVgi1QjhsjKV3O/High-End-Portfolio-Design.
+A live React website that serves as my resume. I included a "Services" section that uses e-commerce logic (Select Service -> Add to Quote) to showcase my specialized skills..
 
 ## Running the code
 
