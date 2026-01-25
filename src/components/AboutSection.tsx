@@ -93,7 +93,7 @@ export function AboutSection() {
           >
             <div className="w-full h-full bg-[#1A1A1A] border border-[#333333] overflow-hidden relative group bg-gradient-to-br from-[#9d003d]/10 to-[#51001f]/10">
               <img
-                src="/images/about.png"
+                src="/images/about.png.png"
                 alt="Workspace"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 onError={(e) => {

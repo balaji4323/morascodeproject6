@@ -228,7 +228,7 @@ export function HeroWireframe() {
                     {/* Image container */}
                     <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-gradient-to-br from-[#9d003d]/20 to-[#51001f]/20">
                       <motion.img
-                        src="/images/hero.png"
+                        src="/images/hero.png.png"
                         alt="Sri Balaji"
                         className="w-full h-full object-cover object-center"
                         whileHover={{ scale: 1.1 }}
