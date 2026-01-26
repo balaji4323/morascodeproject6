@@ -2,23 +2,25 @@ import React from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'motion/react';
 import { useState, useEffect, useRef } from 'react';
 import { FileText, Github, Linkedin, Mail, ArrowRight, Code, Sparkles, Zap } from 'lucide-react';
+import { Antigravity } from './Antigravity';
+
 
 export function HeroWireframe() {
   const [displayedText, setDisplayedText] = useState('');
   const fullText = 'SRI BALAJI';
   const containerRef = useRef<HTMLDivElement>(null);
-  
+
   // Mouse position for 3D effects
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  
+
   const rotateX = useTransform(mouseY, [-300, 300], [10, -10]);
   const rotateY = useTransform(mouseX, [-300, 300], [-10, 10]);
-  
+
   const springConfig = { damping: 20, stiffness: 100 };
   const rotateXSpring = useSpring(rotateX, springConfig);
   const rotateYSpring = useSpring(rotateY, springConfig);
-  
+
   useEffect(() => {
     let currentIndex = 0;
     const interval = setInterval(() => {
@@ -29,7 +31,7 @@ export function HeroWireframe() {
         clearInterval(interval);
       }
     }, 100);
-    
+
     return () => clearInterval(interval);
   }, []);
 
@@ -62,8 +64,8 @@ export function HeroWireframe() {
   ];
 
   return (
-    <section 
-      id="home" 
+    <section
+      id="home"
       className="min-h-screen flex items-center justify-center px-6 py-24 pt-32 relative overflow-hidden"
       style={{
         background: 'linear-gradient(135deg, #0F0F0F 0%, #1a0a12 50%, #0F0F0F 100%)',
@@ -89,6 +91,9 @@ export function HeroWireframe() {
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
       </div>
+
+      {/* Antigravity floating elements */}
+      <Antigravity elementCount={20} className="opacity-60" />
 
       {/* Floating 3D glassmorphism cards */}
       {floatingCards.map((card) => (
@@ -180,18 +185,18 @@ export function HeroWireframe() {
                 transition={{ duration: 0.6, delay: 0.9 }}
                 className="text-sm text-white/70 leading-relaxed mb-8"
               >
-                Passionate about creating exceptional digital experiences with clean code and innovative solutions. 
+                Passionate about creating exceptional digital experiences with clean code and innovative solutions.
                 Specialized in modern web technologies and data-driven development.
               </motion.p>
 
- 
+
             </motion.div>
 
-            
+
           </div>
 
           {/* Right - 3D Profile Image */}
-          <div 
+          <div
             ref={containerRef}
             className="lg:col-span-5"
             onMouseMove={handleMouseMove}
@@ -214,7 +219,7 @@ export function HeroWireframe() {
                 }}
               >
                 {/* 3D Glass Card Container */}
-                <div 
+                <div
                   className="relative w-full max-w-md mx-auto"
                   style={{
                     transform: 'translateZ(50px)',
@@ -224,7 +229,7 @@ export function HeroWireframe() {
                   <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-4 relative overflow-hidden">
                     {/* Inner glow */}
                     <div className="absolute inset-0 bg-gradient-to-br from-[#9d003d]/20 via-transparent to-[#51001f]/20 rounded-3xl" />
-                    
+
                     {/* Image container */}
                     <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-gradient-to-br from-[#9d003d]/20 to-[#51001f]/20">
                       <motion.img
@@ -245,7 +250,7 @@ export function HeroWireframe() {
                           console.log('Hero image loaded successfully');
                         }}
                       />
-                      
+
                       {/* Gradient overlays */}
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F0F] via-transparent to-transparent opacity-50" />
                       <div className="absolute inset-0 bg-gradient-to-br from-[#9d003d]/10 via-transparent to-[#51001f]/10" />
@@ -274,11 +279,11 @@ export function HeroWireframe() {
                     }}
                     transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                   />
-                  
-                
+
+
 
                   {/* Glow effect */}
-                  <div 
+                  <div
                     className="absolute -inset-8 bg-gradient-to-br from-[#9d003d]/30 to-[#51001f]/30 blur-3xl -z-10 opacity-60"
                     style={{
                       transform: 'translateZ(0px)',
