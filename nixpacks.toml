@@ -1,18 +1,11 @@
 [phases.setup]
-nixPkgs = ["nodejs", "npm"]
-
-[phases.install]
-cmds = ["npm ci"]
+# We explicitly overwrite the packages to only include nodejs_22
+# This prevents Nixpacks from asking for the non-existent 'npm' package
+nixPkgs = ["nodejs_22"]
 
 [phases.build]
-cmds = ["npm run build"]
+cmds = ["npm install", "npm run build"]
 
 [start]
-cmd = "npx serve dist -l 80"
-
-[variables]
-NODE_ENV = "production"
-
-[staticAssets]
-# Tell Nixpacks this is a static site
-dir = "dist"
+# Ensure this matches your package.json start script
+cmd = "npm start"
