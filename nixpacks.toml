@@ -8,7 +8,11 @@ cmds = ["npm ci"]
 cmds = ["npm run build"]
 
 [start]
-cmd = "npx serve build -l 3000"
+cmd = "npx serve dist -l 3000"
 
 [variables]
 NODE_ENV = "production"
+
+[staticAssets]
+# Tell Nixpacks this is a static site
+dir = "dist"
